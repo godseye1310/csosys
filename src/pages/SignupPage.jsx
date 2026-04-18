@@ -1,7 +1,15 @@
-import React from "react";
+// import React from "react";
+import { Container, Paper } from "@mui/material";
+import SignupForm from "../components/auth/SignupForm";
 
 const SignupPage = () => {
-	return <div>Signup-Page</div>;
+	return (
+		<Container maxWidth="sm">
+			<Paper sx={{ p: 4, mt: 8 }}>
+				<SignupForm />
+			</Paper>
+		</Container>
+	);
 };
 
 export default SignupPage;
