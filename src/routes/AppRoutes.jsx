@@ -8,6 +8,7 @@ import LoginPage from "../pages/LoginPage";
 import SignupPage from "../pages/SignupPage";
 import DashboardPage from "../pages/DashboardPage";
 import TasksPage from "../pages/TasksPage";
+import UsersPage from "../pages/UserPage";
 
 import NotFoundPage from "../pages/NotFoundPage";
 
@@ -57,15 +58,15 @@ const AppRoutes = () => {
 						<Route path="/tasks" element={<TasksPage />} />
 
 						{/* Admin + Manager only */}
-						{/* <Route
+						<Route
 							element={
 								<RoleBasedRoute
 									allowedRoles={["admin", "manager"]}
 								/>
 							}
 						>
-							
-						</Route> */}
+							<Route path="/users" element={<UsersPage />} />
+						</Route>
 					</Route>
 				</Route>
 

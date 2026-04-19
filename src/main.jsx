@@ -4,12 +4,17 @@ import "./index.css";
 import App from "./App.jsx";
 import { AuthProvider } from "./store/context/AuthContext.jsx";
 import { Toaster } from "react-hot-toast";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
 	<StrictMode>
-		<AuthProvider>
-			<App />
-			<Toaster position="top-right" />
-		</AuthProvider>
+		<QueryClientProvider client={queryClient}>
+			<AuthProvider>
+				<App />
+				<Toaster position="top-right" />
+			</AuthProvider>
+		</QueryClientProvider>
 	</StrictMode>,
 );
